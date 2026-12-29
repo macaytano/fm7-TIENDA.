@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FM.7 - Moda para todos</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:white;font-family:Arial,sans-serif}
+header{text-align:center;background:#080808;padding:25px 10px;border-bottom:2px solid #c9a447}
+.logo{font-size:48px;color:#d4af50;font-weight:bold;letter-spacing:5px}
+header p{color:#ddd;margin:5px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:15px}
+button{background:#c9a447;color:#111;border:0;padding:12px 18px;border-radius:5px;font-weight:bold;cursor:pointer}
+.hero{text-align:center;padding:45px 15px;background:linear-gradient(135deg,#252525,#090909)}
+.hero h1{color:#d4af50;font-size:32px}
+.hero p{color:#ddd}
+h2{text-align:center;color:#d4af50;margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:15px}
+.product{background:#222;border:1px solid #806b36;border-radius:8px;padding:12px;text-align:center}
+.photo{font-size:65px;background:#303030;padding:20px;border-radius:6px}
+.product h3{margin:10px 0}
+.price{color:#e2c36e;font-size:21px;font-weight:bold}
+.product button{width:100%;margin-top:10px}
+#cart{padding:20px;background:#202020;margin:15px;border-radius:8px}
+footer{text-align:center;padding:25px;color:#d4af50;border-top:1px solid #806b36}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">FM.7</div>
+<p>MODA PARA TODA LA FAMILIA</p>
+<p>Estilo y buenos precios</p>
+</header>
+
+<nav>
+<button onclick="show('Todos')">Todos</button>
+<button onclick="show('Mujer')">Mujer</button>
+<button onclick="show('Hombre')">Hombre</button>
+<button onclick="show('Niños')">Niños</button>
+<button onclick="show('Niñas')">Niñas</button>
+</nav>
+
+<section class="hero">
+<h1>BIENVENIDOS A FM.7</h1>
+<p>Viste a tu manera. Compra a tu precio.</p>
+<button onclick="document.getElementById('catalogo').scrollIntoView()">VER CATÁLOGO</button>
+</section>
+
+<h2 id="catalogo">NUESTRO CATÁLOGO</h2>
+<div class="grid" id="products"></div>
+
+<section id="cart">
+<h2>MI CESTA 🛒</h2>
+<div id="items">Tu cesta está vacía.</div>
+<p id="total">Total: 0 €</p>
+<button onclick="clearCart()">Vaciar cesta</button>
+</section>
+
+<footer>
+<h2>FM.7</h2>
+<p>Gracias por confiar en nosotros</p>
+<p>Moda económica para todos</p>
+</footer>
+
+<script>
+const products=[
+{name:"Camiseta mujer",price:9.99,cat:"Mujer",emoji:"👚"},
+{name:"Vestido mujer",price:14.99,cat:"Mujer",emoji:"👗"},
+{name:"Sudadera hombre",price:12.99,cat:"Hombre",emoji:"👕"},
+{name:"Pantalón hombre",price:15.99,cat:"Hombre",emoji:"👖"},
+{name:"Conjunto niño",price:12.99,cat:"Niños",emoji:"🧒"},
+{name:"Sudadera niño",price:9.99,cat:"Niños",emoji:"🧥"},
+{name:"Vestido niña",price:11.99,cat:"Niñas",emoji:"👗"},
+{name:"Conjunto niña",price:13.99,cat:"Niñas",emoji:"👚"}
+];
+let cart=[];
+function show(cat){
+let list=products.filter(p=>cat==="Todos"||p.cat===cat);
+document.getElementById("products").innerHTML=list.map(p=>`
+<div class="product">
+<div class="photo">${p.emoji}</div>
+<h3>${p.name}</h3>
+<div class="price">${p.price.toFixed(2)} €</div>
+<button onclick="add('${p.name}')">AÑADIR A LA CESTA</button>
+</div>`).join("");
+}
+function add(name){
+cart.push(products.find(p=>p.name===name));
+update();
+}
+function update(){
+document.getElementById("items").innerHTML=cart.length?
+cart.map(p=>p.name+" - "+p.price.toFixed(2)+" €").join("<br>"):
+"Tu cesta está vacía.";
+let total=cart.reduce((s,p)=>s+p.price,0);
+document.getElementById("total").textContent="Total: "+total.toFixed(2)+" €";
+}
+function clearCart(){cart=[];update();}
+show("Todos");
+</script>
+</body>
+</html>
